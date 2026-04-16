@@ -1,0 +1,60 @@
+name: Update Photo List
+
+on:
+  push:
+    paths:
+      - 'wallpapers/**' # Робот проснется, как только ты закинешь фото в любую из папок
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Generate list.json
+        run: |
+          echo "[" > list.json
+          first=true
+          # Робот заходит в папку wallpapers и смотрит все подпапки
+          for dir in wallpapers/*/; do
+            category=$(basename "$dir")
+            for file in "$dir"*; do
+              filename=$(basename "$file")
+              if [ "$filename" != "*" ]; then
+                if [ "$first" = false ]; then echo "," >> list.json; fi
+                
+                # Сопоставляем английское имя папки с красивым русским названием
+                case $category in
+                  "3d") pretty="3D" ;;
+                  "abstract") pretty="Абстракция" ;;
+                  "animals") pretty="Животные" ;;
+                  "aroba") pretty="Ароба" ;;
+                  "art") pretty="Арт" ;;
+                  "cars") pretty="Машины" ;;
+                  "city") pretty="Город" ;;
+                  "dastarhan") pretty="Дастархан" ;;
+                  "flags") pretty="Флаг" ;;
+                  "girls") pretty="Женские" ;;
+                  "history") pretty="Исторические" ;;
+                  "mens") pretty="Мужские" ;;
+                  "nature") pretty="Природа" ;;
+                  "sport") pretty="Спорт" ;;
+                  "textures") pretty="Текстуры" ;;
+                  *) pretty=$category ;;
+                esac
+                
+                echo "  { \"category\": \"$pretty\", \"folder\": \"wallpapers/$category\", \"file\": \"$filename\" }" >> list.json
+                first=false
+              fi
+            done
+          done
+          echo "]" >> list.json
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "PhotoBot"
+          git config --global user.email "bot@github.com"
+          git add list.json
+          git commit -m "Robot updated list.json with all 15 categories" || exit 0
+          git push
