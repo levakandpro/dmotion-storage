@@ -1,0 +1,16 @@
+[
+  { "category": "3D", "folder": "3d", "file": "1.jpg" },
+  { "category": "Абстракция", "folder": "abstract", "file": "1.jpg" },
+  { "category": "Животные", "folder": "animals", "file": "1.jpg" },
+  { "category": "Ароба", "folder": "aroba", "file": "1.jpg" },
+  { "category": "Арт", "folder": "art", "file": "1.jpg" },
+  { "category": "Мужские", "folder": "mens", "file": "1.jpg" },
+  { "category": "Женские", "folder": "girls", "file": "1.jpg" },
+  { "category": "Город", "folder": "city", "file": "1.jpg" },
+  { "category": "Дастархан", "folder": "dastarhan", "file": "1.jpg" },
+  { "category": "Флаг", "folder": "flags", "file": "1.jpg" },
+  { "category": "Исторические", "folder": "history", "file": "1.jpg" },
+  { "category": "Природа", "folder": "nature", "file": "1.jpg" },
+  { "category": "Спорт", "folder": "sport", "file": "1.jpg" },
+  { "category": "Текстуры", "folder": "textures", "file": "1.jpg" }
+]
